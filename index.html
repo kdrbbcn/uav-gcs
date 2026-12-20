@@ -2,19 +2,20 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
-  <title>UAV GCS Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Furkan'ın Hatıra Defteri</title>
 
   <!-- iOS PWA Ayarları -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="UAV GCS" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
   <link rel="manifest" href="manifest.json" />
 
   <style>
     :root {
+      color-scheme: dark light;
       --bg: #000000;
       --surface: #0E0E0E;
       --text: #FFFFFF;
@@ -23,7 +24,10 @@
       --danger: #FF1744;
       --border: #2A2A2A;
       --muted: #888888;
+      --placeholder: #555555;
+      --btn-text: #000000;
     }
+
     @media (prefers-color-scheme: light) {
       :root {
         --bg: #F2F2F7;
@@ -34,8 +38,9 @@
         --danger: #D50000;
         --border: #D1D1D6;
         --muted: #666666;
+        --placeholder: #999999;
+        --btn-text: #FFFFFF;
       }
-      button, #toast { color: #FFFFFF; }
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -51,8 +56,8 @@
       margin-right: auto;
     }
 
-    er { padding: 12px 0; }
-    er h1 { margin: 0; font-size: 22px; color: var(--accent); letter-spacing: 0.5px; }
+    header { padding: 12px 0; }
+    header h1 { margin: 0; font-size: 22px; color: var(--accent); letter-spacing: 0.5px; }
     header p { margin: 4px 0 0 0; font-size: 13px; color: var(--muted); }
 
     hr { border: none; border-top: 1px solid var(--border); margin: 12px 0 16px 0; }
@@ -88,7 +93,7 @@
     }
 
     input:focus, select:focus { border-color: var(--accent); }
-    input::placeholder { color: #555555; }
+    input::placeholder { color: var(--placeholder); }
 
     .btn-row {
       display: flex;
@@ -103,7 +108,7 @@
       border-radius: 10px;
       font-size: 17px;
       font-weight: 800;
-      color: #000000;
+      color: var(--btn-text);
       cursor: pointer;
     }
 
@@ -141,7 +146,7 @@
       border-radius: 10px;
       font-size: 15px;
       font-weight: 700;
-      color: #000000;
+      color: var(--btn-text);
       background-color: var(--accent);
       opacity: 0;
       pointer-events: none;
@@ -152,7 +157,7 @@
       text-align: center;
     }
     #toast.show { opacity: 1; }
-  </>
+  </style>
 </head>
 <body>
 
@@ -264,9 +269,9 @@
       return Number.isFinite(num) ? num : null;
     }
 
-    function showToast(msg, color = "#4FC3F7") {
+    function showToast(msg, color = "var(--accent)") {
       toast.textContent = msg;
-      toast..backgroundColor = color;
+      toast.style.backgroundColor = color;
       toast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
@@ -328,7 +333,7 @@
     document.getElementById("btn_save").addEventListener("click", () => {
       const name = elNewName.value.trim();
       if (!name) {
-        showToast("⚠ Profil adı boş olamaz!", "#FF1744");
+        showToast("⚠ Profil adı boş olamaz!", "var(--danger)");
         return;
       }
       const base     = safeFloat(elBase.value);
@@ -337,7 +342,7 @@
       const approach = safeFloat(elApproach.value);
 
       if ([base, start, mission, approach].includes(null)) {
-        showToast("⚠ Profil için tüm ASL değerleri geçerli sayı olmalı!", "#FF1744");
+        showToast("⚠ Profil için tüm ASL değerleri geçerli sayı olmalı!", "var(--danger)");
         return;
       }
 
@@ -346,14 +351,14 @@
       saveProfiles(profiles);
       refreshDropdown(name);
       elNewName.value = "";
-      showToast(`✓ '${name}' profili kaydedildi`, "#00E676");
+      showToast(`✓ '${name}' profili kaydedildi`, "var(--success)");
     });
 
     document.getElementById("btn_delete").addEventListener("click", () => {
       const name = elSelect.value;
       const profiles = loadProfiles();
       if (!name || !profiles[name]) {
-        showToast("⚠ Önce silinecek profili seç", "#FF1744");
+        showToast("⚠ Önce silinecek profili seç", "var(--danger)");
         return;
       }
       delete profiles[name];
