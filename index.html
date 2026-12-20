@@ -24,6 +24,19 @@
       --border: #2A2A2A;
       --muted: #888888;
     }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F2F2F7;
+        --surface: #FFFFFF;
+        --text: #111111;
+        --accent: #0288D1;
+        --success: #00A152;
+        --danger: #D50000;
+        --border: #D1D1D6;
+        --muted: #666666;
+      }
+      button, #toast { color: #FFFFFF; }
+    }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -139,7 +152,7 @@
       text-align: center;
     }
     #toast.show { opacity: 1; }
-  </style>
+  </>
 </head>
 <body>
 
@@ -253,7 +266,7 @@
 
     function showToast(msg, color = "#4FC3F7") {
       toast.textContent = msg;
-      toast.style.backgroundColor = color;
+      toast..backgroundColor = color;
       toast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
